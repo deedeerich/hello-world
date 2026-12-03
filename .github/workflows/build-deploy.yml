@@ -359,14 +359,16 @@ jobs:
           }
           names=(PROCEED PROCEED_WITH_ADVISORY DECISION_REQUIRED EVIDENCE_UNTRUSTED BLOCKED)
           s="$(rank "$SECURITY_ROUTING")"; b="$(rank "$BUILD_ROUTING")"
-          release=$(( s > b ? s : b ))
+          # No `?:` in $(( )): Semgrep cannot parse the ternary as Bash and the kit then reads its own
+          # scan as COLLECTION_FAILED (consumer lane 2026-12-03, finding K-HW-2). Same result.
+          release=$s; if [ "$b" -gt "$release" ]; then release=$b; fi
           # An identity that is not proven means the evidence describes an artifact nobody can
           # name: EVIDENCE_UNTRUSTED at least, whatever the scanners said.
           if [ "$ARTIFACT_IDENTITY" != REGISTRY_IDENTITY_PROVEN ] && [ "$release" -lt 3 ]; then
             release=3
           fi
           v="$(rank "$VERIFY_ROUTING")"   # absent (step skipped) ranks as EVIDENCE_UNTRUSTED
-          worst=$(( v > release ? v : release ))
+          worst=$release; if [ "$v" -gt "$worst" ]; then worst=$v; fi
           route="${names[$worst]}"
           handed="${names[$release]}"
           allowed=false
