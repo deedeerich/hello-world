@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "register_id": "deedeerich-hello-world-repository",
-  "notes": "The repository policy register (POLICY_REGISTER.md), written by the consumer adoption lane on 2026-12-03 in kit init's own format (kit 68cf16e). The estate plan (ESTATE_KIT_WIRING_PLAN_2026-12-03 section 2) sets this repository at crawl now, walk next; crawl is the kit default, so this file records the decision explicitly and gives the Checks required aggregate a declared rung to hold (require-rung: crawl). This repository is a SCANNER ACCEPTANCE FIXTURE (FIXTURE.md): walk would route every planted finding DECISION_REQUIRED on every pull request. The gate reads this file ONLY from the protected default branch, so it takes effect when this pull request merges. Merging is the owner's sign-off; if the named authority is not the person who decided, correct sign_off and decision before merging.",
+  "notes": "The repository policy register (POLICY_REGISTER.md), written by the consumer adoption lane on 2026-12-03 in kit init's own format (kit 68cf16e). The estate plan (ESTATE_KIT_WIRING_PLAN_2026-12-03 section 2) sets this repository at crawl now, walk next; crawl is the kit default, so this file records the decision explicitly and gives the Checks required aggregate a declared rung to hold (require-rung: crawl). This repository is a SCANNER ACCEPTANCE FIXTURE (FIXTURE.md): walk would route every planted finding DECISION_REQUIRED on every pull request. The gate reads this file ONLY from the protected default branch, so it takes effect when this pull request merges. Merging is the owner's sign-off; if the named authority is not the person who decided, correct sign_off and decision before merging. It also carries the two secret exceptions for the fixture's planted credentials (HW-10): the gate reads them only from the default branch, so this file lands on master in its own pull request first (the workbench WB-1 pattern) and the adoption pull request is then judged with it.",
   "sign_off": {
     "by": "deedeerich",
     "role": "repository-owner",
@@ -29,7 +29,29 @@
         "environment_reviewers": [
           "deedeerich"
         ]
-      }
+      },
+      "secret_exceptions": [
+        {
+          "finding": "2cc7762aa3b8",
+          "ticket": "HW-10",
+          "explanation": "Planted fixture credential (EXPECTED_FINDINGS.md row 1, app/config.py:17, gitleaks aws-access-token): a synthetic AKIA-shaped string that authenticates nothing and never existed. The fixture exists to prove the secret scan finds it. HW-10 = github.com/deedeerich/hello-world/issues/10",
+          "approver": "deedeerich",
+          "expires": "2027-03-03",
+          "environment_reviewers": [
+            "deedeerich"
+          ]
+        },
+        {
+          "finding": "6905de0bb117",
+          "ticket": "HW-10",
+          "explanation": "Planted fixture credential (EXPECTED_FINDINGS.md row 1, app/config.py:18, gitleaks generic-api-key): a synthetic secret-key string that authenticates nothing and never existed. The fixture exists to prove the secret scan finds it. HW-10 = github.com/deedeerich/hello-world/issues/10",
+          "approver": "deedeerich",
+          "expires": "2027-03-03",
+          "environment_reviewers": [
+            "deedeerich"
+          ]
+        }
+      ]
     }
   ]
 }
