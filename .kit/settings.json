@@ -1,0 +1,56 @@
+{
+  "schema": "kit-settings/1",
+  "kit": {
+    "repository": "deedeerich/secure-cicd-kit-public",
+    "sha": "68cf16e85004daf6d4552c804d2fa565293ac83b",
+    "pin_source": "the kit checkout's HEAD"
+  },
+  "host": {
+    "host": "github.com",
+    "api_url": "https://api.github.com",
+    "oidc_issuer": "https://token.actions.githubusercontent.com",
+    "source": "the origin remote"
+  },
+  "default_branch": {
+    "name": "master",
+    "source": "the origin remote's HEAD"
+  },
+  "pr_base": {
+    "name": "master",
+    "source": "the origin remote's HEAD"
+  },
+  "deploy": "container",
+  "deploy_requested": "auto",
+  "dockerfile": "Dockerfile",
+  "site_dir": null,
+  "with_triage": false,
+  "with_api": false,
+  "automerge": false,
+  "outside_landing_zone": false,
+  "appsec_team": null,
+  "platform_team": null,
+  "app_team": null,
+  "approver_pools": {
+    "platform": [],
+    "security": []
+  },
+  "org_overlay": {
+    "state": "ORG_OVERLAY_ABSENT",
+    "source": null
+  },
+  "rung": "crawl",
+  "adoption": {
+    "level": "crawl",
+    "source": "kit default (crawl)",
+    "started_on": "2026-12-03",
+    "crawl_weeks_optimal": 4,
+    "crawl_weeks_advisory": 8,
+    "crawl_weeks_maximum": 26,
+    "rule": "nothing promotes or extends by itself; past the maximum the platform lead decides"
+  },
+  "note": "kit init re-reads these answers on its next run. The kit's deploy reads two of them at uat and prod (KDEC-042): approver_pools (a reviewer must come from one) and app_team (the reviewers must not all be on it); vars.KIT_APPROVER_POOLS and vars.KIT_APP_TEAM win over them. With an org overlay those are governed there and a repository value may only tighten (SETTINGS_PRECEDENCE.md). The rung the gate obeys comes from the policy register, crawl when there is none.",
+  "policy_register": {
+    "path": ".security/policy-registration.json",
+    "written": false
+  }
+}

@@ -26,3 +26,10 @@ resource "azurerm_storage_account" "defect_public" {
   min_tls_version                 = "TLS1_0"
   allow_nested_items_to_be_public = true
 }
+
+# NOT A PLANTED DEFECT. The Terraform version this fixture targets, declared so the kit's discovery can
+# check its IaC scanners read it (the kit's remediation text: "add required_version in a terraform block").
+# Without it the IaC row is VERSION_GAP (PARTIAL). Consumer lane 2026-12-03.
+terraform {
+  required_version = "~> 1.9.0"
+}

@@ -1,0 +1,22 @@
+# CODEOWNERS written by kit init (68cf16e) as a DRAFT with placeholder teams; the placeholders are replaced by
+# the repository's only maintainer, @deedeerich (solo profile, PROFILES.md; consumer lane 2026-12-03).
+# Code-owner review is not required by the solo ruleset (0 approvals: GitHub never lets an author approve
+# their own pull request); these lines name the owner for routing and for the move to tier P. The LAST matching
+# rule wins.
+# >>> kit-init managed block: edit outside it; to own it, delete both marker lines
+# Security-relevant paths: AppSec (and platform) review every change. Last match wins, so this
+# block sits at the end of the file and your own rules above it cannot loosen it.
+/.kit/                                      @deedeerich
+/.kit/zone-readiness.json                   @deedeerich
+/.security/                                 @deedeerich
+/.github/workflows/                         @deedeerich
+/.github/actions/                           @deedeerich
+/.github/dependabot.yml                     @deedeerich
+/.github/CODEOWNERS                         @deedeerich
+/CODEOWNERS                                 @deedeerich
+/id-mappings.json                           @deedeerich
+/Dockerfile                                 @deedeerich
+/kit-attestation-proof/signed/Dockerfile    @deedeerich
+/kit-attestation-proof/unsigned/Dockerfile  @deedeerich
+/infra/*.tf                                 @deedeerich
+# <<< kit-init managed block

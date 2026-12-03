@@ -1,0 +1,16 @@
+{
+  "schema": "kit-consumer-acceptances/1",
+  "acceptances": [
+    {
+      "id": "HW-ACC-1",
+      "cause": "FINDINGS_NOT_BLOCKED",
+      "reason": "Scanner acceptance fixture: every finding in these paths is planted on purpose (EXPECTED_FINDINGS.md rows 2-16) and must keep being found; seen on PR #9 run 47193651596 (deps-scan, iac-scan, malicious-deps OSV advisories, bandit, semgrep FINDINGS; CodeQL PASS; KEV CLEAR). Secrets are register exceptions (HW-10), not accepted here.",
+      "requested_by": "consumer-adoption-lane",
+      "approver": "deedeerich",
+      "ticket": "HW-12",
+      "decided_on": "2026-12-03",
+      "expires": "2027-03-03",
+      "scope": ["app/**", "web/**", "infra/**", "Dockerfile", "scripts/**"]
+    }
+  ]
+}
