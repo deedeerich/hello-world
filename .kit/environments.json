@@ -1,0 +1,90 @@
+{
+  "schema": "kit-environments-spec/1",
+  "host": "github.com",
+  "api_url": "https://api.github.com",
+  "repository": "deedeerich/hello-world",
+  "default_branch": "master",
+  "applied_by": "a person, with the commands in .kit/ADOPTION_CHECKLIST.md; kit init never applies it",
+  "oidc": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "audience": "api://AzureADTokenExchange",
+    "subjects": {
+      "dev": "repo:deedeerich/hello-world:environment:dev",
+      "test": "repo:deedeerich/hello-world:environment:test",
+      "uat": "repo:deedeerich/hello-world:environment:uat",
+      "prod": "repo:deedeerich/hello-world:environment:prod",
+      "build": "repo:deedeerich/hello-world:environment:build"
+    }
+  },
+  "environments": [
+    {
+      "name": "dev",
+      "tier": "dev",
+      "class": "dev",
+      "required_reviewers": [],
+      "prevent_self_review": false,
+      "wait_timer_minutes": 0,
+      "deployment_branches": [
+        "master"
+      ],
+      "why": "deployed on every merge to master; no approval, so feedback is fast"
+    },
+    {
+      "name": "test",
+      "tier": "test",
+      "class": "test",
+      "required_reviewers": [],
+      "prevent_self_review": false,
+      "wait_timer_minutes": 0,
+      "deployment_branches": [
+        "master"
+      ],
+      "why": "deployed on every merge to master; no approval, so feedback is fast"
+    },
+    {
+      "name": "uat",
+      "tier": "uat",
+      "class": "uat",
+      "required_reviewers": [
+        {
+          "type": "User",
+          "login": "<a reviewer who is not the deployer>"
+        }
+      ],
+      "prevent_self_review": true,
+      "wait_timer_minutes": 0,
+      "deployment_branches": [
+        "master"
+      ],
+      "why": "a production tier: a person from platform or security, never the deployer, approves every release (same business day; ROLLOUT_PLAN.md section 3)"
+    },
+    {
+      "name": "prod",
+      "tier": "prod",
+      "class": "prod",
+      "required_reviewers": [
+        {
+          "type": "User",
+          "login": "<a reviewer who is not the deployer>"
+        }
+      ],
+      "prevent_self_review": true,
+      "wait_timer_minutes": 0,
+      "deployment_branches": [
+        "master"
+      ],
+      "why": "a production tier: a person from platform or security, never the deployer, approves every release (same business day; ROLLOUT_PLAN.md section 3)"
+    },
+    {
+      "name": "build",
+      "tier": null,
+      "required_reviewers": [],
+      "prevent_self_review": false,
+      "wait_timer_minutes": 0,
+      "deployment_branches": [
+        "master"
+      ],
+      "why": "the build identity (AcrPush only) signs in here; never a deploy identity"
+    }
+  ]
+}

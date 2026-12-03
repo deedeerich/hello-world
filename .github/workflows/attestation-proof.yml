@@ -5,7 +5,7 @@
 #   signed     built, pushed, and its digest signed with SLSA build provenance by THIS workflow
 #   unsigned   built and pushed the same way, never signed -- the control
 #
-# The verify job then runs the kit v0.2.0 composite against both digests with the signer pinned to
+# The verify job then runs the kit release-5-candidate (68cf16e) composite against both digests with the signer pinned to
 # this workflow, and FAILS unless:
 #   signed   -> ATTESTATION_VERIFIED
 #   unsigned -> ATTESTATION_ABSENT   (refused by name: not NOT_ESTABLISHABLE, not an error)
@@ -147,7 +147,7 @@ jobs:
 
       - name: V1 on the signed digest
         id: v_signed
-        uses: deedeerich/secure-cicd-kit-public/.github/actions/verify-attestation@2d653a2a14b06049e143f567b25539dc492fd177 # v0.2.0
+        uses: deedeerich/secure-cicd-kit-public/.github/actions/verify-attestation@68cf16e85004daf6d4552c804d2fa565293ac83b # release-5-candidate (source 0a7a87f)
         with:
           image-digest: ${{ needs.signed.outputs.digest }}
           subject-name: ${{ env.SIGNED_IMAGE }}
@@ -157,7 +157,7 @@ jobs:
 
       - name: V1 on the unsigned digest
         id: v_unsigned
-        uses: deedeerich/secure-cicd-kit-public/.github/actions/verify-attestation@2d653a2a14b06049e143f567b25539dc492fd177 # v0.2.0
+        uses: deedeerich/secure-cicd-kit-public/.github/actions/verify-attestation@68cf16e85004daf6d4552c804d2fa565293ac83b # release-5-candidate (source 0a7a87f)
         with:
           image-digest: ${{ needs.unsigned.outputs.digest }}
           subject-name: ${{ env.UNSIGNED_IMAGE }}

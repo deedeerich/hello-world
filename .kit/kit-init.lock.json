@@ -1,0 +1,13 @@
+{
+  "schema": "kit-init-lock/1",
+  "files": {
+    ".github/CODEOWNERS": "d166c39851a3008f5f39ee92b76450bec8b85a37e8fdecb134996aa59b73db91",
+    ".github/dependabot.yml": "cd818a33b2d7fe0417d7375c2d21c044c15a903827535806c6567fc5a49f71f3",
+    ".github/workflows/build-deploy.yml": "545038c662b3afea053c34b709a9ee45e42c870da005f48e8387726fbff6804c",
+    ".github/workflows/dependabot-config-check.yml": "f23c2c94ef1ca3d355eeaee8a4fc5d6b30b46d46ee87da79ba67e2e8e428c2d5",
+    ".github/workflows/kit-init.yml": "bbe670841a4a35fa2fe5532b022d2198458d6ee2a44ae7e91a70d2e410ba9a6c",
+    ".kit/ADOPTION_CHECKLIST.md": "7b08e53a695725d458e005ef7643096c5679820661fb48e3608c1b2fc8cd88a5",
+    ".kit/environments.json": "947b4159866f5282a8ed44d4761760260fd43e1bf7e73ee36fa2bdfe2ac89718",
+    ".kit/settings.json": "faac155f52cb8526ac9289fc5e1476755d46431cc9699f7995a69d014a202a22"
+  }
+}

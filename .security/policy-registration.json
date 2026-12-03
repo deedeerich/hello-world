@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "register_id": "deedeerich-hello-world-repository",
+  "notes": "The repository policy register (POLICY_REGISTER.md), written by the consumer adoption lane on 2026-12-03 in kit init's own format (kit 68cf16e). The estate plan (ESTATE_KIT_WIRING_PLAN_2026-12-03 section 2) sets this repository at crawl now, walk next; crawl is the kit default, so this file records the decision explicitly and gives the Checks required aggregate a declared rung to hold (require-rung: crawl). This repository is a SCANNER ACCEPTANCE FIXTURE (FIXTURE.md): walk would route every planted finding DECISION_REQUIRED on every pull request. The gate reads this file ONLY from the protected default branch, so it takes effect when this pull request merges. Merging is the owner's sign-off; if the named authority is not the person who decided, correct sign_off and decision before merging.",
+  "sign_off": {
+    "by": "deedeerich",
+    "role": "repository-owner",
+    "date": "2026-12-03",
+    "reference": "kit R5 adoption pull request (branch chore/kit-r5-adoption-2026-12-03)"
+  },
+  "proposed_by": "consumer adoption lane 2026-12-03 (kit init register format, kit 68cf16e85004)",
+  "environment_names": {
+    "development": "dev",
+    "staging": "uat",
+    "production": "prod"
+  },
+  "policies": [
+    {
+      "id": "deedeerich-hello-world-crawl-all-tiers",
+      "scope": {},
+      "rung": "crawl",
+      "merge_reaches_tier": "dev",
+      "decision": {
+        "authority": "deedeerich",
+        "approver_role": "repository-owner",
+        "reason": "Estate plan 2026-12-03: crawl now, walk next. Scanner fixture: every finding is planted, so at walk each one would owe a decision on every run. A merge to master deploys nothing without the landing-zone variables; uat and prod are behind environment reviewers",
+        "decided_on": "2026-12-03",
+        "expires": "2027-03-03",
+        "environment_reviewers": [
+          "deedeerich"
+        ]
+      }
+    }
+  ]
+}
